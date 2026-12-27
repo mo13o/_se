@@ -1,0 +1,1 @@
+{"name":"@smartbudget/api","version":"0.1.0","private":true,"type":"module","scripts":{"typecheck":"tsc -p tsconfig.json --noEmit"},"dependencies":{"@smartbudget/core":"0.1.0","@smartbudget/contracts":"0.1.0","hono":"latest","zod":"latest"},"devDependencies":{"@cloudflare/workers-types":"latest"}}

@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SmartBudget - 安裝依賴",
+      "type": "shell",
+      "command": "npm",
+      "args": ["ci"],
+      "windows": {"command": "npm.cmd"},
+      "problemMatcher": []
+    },
+    {
+      "label": "SmartBudget - 啟動本機網站",
+      "type": "npm",
+      "script": "start:local",
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": []
+    }
+  ]
+}

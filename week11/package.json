@@ -1,0 +1,45 @@
+{
+  "name": "smartbudget",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "dev": "npm run build && wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "start:local": "npm run db:migrate:local && npm run dev",
+    "build": "npm run build -w @smartbudget/core && npm run build -w @smartbudget/contracts && npm run build -w @smartbudget/web && npm run typecheck -w @smartbudget/api",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test:unit",
+    "test:unit": "npm run test -w @smartbudget/core",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "db:migrate:local": "wrangler d1 migrations apply smartbudget-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply smartbudget-db --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "hono": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-router-dom": "latest",
+    "vite": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "typescript": "latest",
+    "typescript-eslint": "latest",
+    "vitest": "latest",
+    "@vitest/coverage-v8": "latest",
+    "wrangler": "latest"
+  }
+}

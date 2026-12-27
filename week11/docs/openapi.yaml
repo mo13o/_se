@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info: {title: SmartBudget API, version: 0.1.0}
+servers: [{url: /api/v1}]
+components:
+  securitySchemes: {cookieAuth: {type: apiKey, in: cookie, name: sb_dev_session}}
+  schemas:
+    Error: {type: object, properties: {error: {type: object, properties: {code: {type: string}, message: {type: string}, requestId: {type: string, format: uuid}}}}}
+paths:
+  /health:
+    get: {responses: {'200': {description: Healthy}}}
+  /auth/register:
+    post: {requestBody: {required: true, content: {application/json: {schema: {type: object, required: [name,email,password], properties: {name: {type: string}, email: {type: string, format: email}, password: {type: string, minLength: 12}}}}}}, responses: {'201': {description: Registered}, '422': {description: Invalid input}}}
+  /auth/login:
+    post: {responses: {'200': {description: Authenticated}, '401': {description: Invalid credentials}}}
+  /auth/me:
+    get: {security: [{cookieAuth: []}], responses: {'200': {description: Current user}, '401': {description: Unauthorized}}}
+  /categories:
+    get: {security: [{cookieAuth: []}], responses: {'200': {description: Categories}}}
+    post: {security: [{cookieAuth: []}], responses: {'201': {description: Created}}}
+  /transactions:
+    get: {security: [{cookieAuth: []}], parameters: [{name: month, in: query, schema: {type: string, pattern: '^\\d{4}-\\d{2}$'}}], responses: {'200': {description: Paged transactions}}}
+    post: {security: [{cookieAuth: []}], responses: {'201': {description: Created}, '422': {description: Invalid transaction}}}
+  /transactions/parse:
+    post: {security: [{cookieAuth: []}], responses: {'200': {description: Parsed drafts}}}
+  /budgets:
+    get: {security: [{cookieAuth: []}], responses: {'200': {description: Budget usage}}}
+  /analytics/dashboard:
+    get: {security: [{cookieAuth: []}], responses: {'200': {description: Dashboard}}}
+  /reports/transactions.csv:
+    get: {security: [{cookieAuth: []}], responses: {'200': {description: UTF-8 CSV, content: {text/csv: {schema: {type: string}}}}}}

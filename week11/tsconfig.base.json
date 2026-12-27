@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+    ,"baseUrl": "."
+    ,"paths": {
+      "@smartbudget/core": ["packages/core/src/index.ts"],
+      "@smartbudget/contracts": ["packages/contracts/src/index.ts"]
+    }
+  }
+}
